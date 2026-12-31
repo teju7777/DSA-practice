@@ -1,0 +1,33 @@
+# Hash function: turns a key into a position in the table
+# Same key -> always the same position
+
+size = 11    # a prime number spreads the keys better
+
+
+# For numbers: use the remainder
+def hash_number(key):
+    return key % size
+
+
+# For words, simple way: add up the letter codes
+def hash_simple(word):
+    total = 0
+    for letter in word:
+        total += ord(letter)
+    return total % size
+
+
+# For words, better way: the order of letters also matters
+def hash_better(word):
+    value = 0
+    for letter in word:
+        value = value * 31 + ord(letter)
+    return value % size
+
+
+print("Position of 27:", hash_number(27))
+print("Position of 42:", hash_number(42))
+
+# "cat" and "act" have the same letters
+print("Simple:", "cat ->", hash_simple("cat"), " act ->", hash_simple("act"))
+print("Better:", "cat ->", hash_better("cat"), " act ->", hash_better("act"))
